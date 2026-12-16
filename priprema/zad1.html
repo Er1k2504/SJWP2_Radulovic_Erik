@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>Soundboard</h1>
+
+<div class="soundboard">
+    <button class="sound" id="sound1">Cjepaj!</button>
+    <button class="sound" id="sound2">Ajmo!</button>
+    <button class="sound" id="sound3">Pacovi ovoliki.</button>
+    <button class="sound" id="sound4">Kak ne spada?</button>
+</div>
+
+<script>
+
+for (let i = 0; i < document.querySelectorAll(".sound").length; i++) {
+    document.querySelectorAll(".sound")[i].addEventListener("click", function () {
+
+        let buttonInnerHTML = this.id;
+
+        makeSound(buttonInnerHTML);
+        buttonAnimation(buttonInnerHTML);
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    makeSound(event.key);
+    buttonAnimation(event.key);
+});
+
+function makeSound(key) {
+    switch (key) {
+        case "sound1":
+        case "w":
+            let sound1 = new Audio("sounds/cjepaj.mp3");
+            sound1.play();
+            break;
+
+        case "sound2":
+        case "a":
+            let sound2 = new Audio("sounds/ajmo.mp3");
+            sound2.play();
+            break;
+
+        case "sound3":
+        case "s":
+            let sound3 = new Audio("sounds/pacovi.mp3");
+            sound3.play();
+            break;
+
+        case "sound4":
+        case "d":
+            let sound4 = new Audio("sounds/kak.mp3");
+            sound4.play();
+            break;
+    }
+}
+
+function buttonAnimation(currentKey) {
+    let activeButton;
+
+    if (currentKey == "sound1" || currentKey == "w") {
+        activeButton = document.querySelector("#sound1");
+    }
+    else if (currentKey == "sound2" || currentKey == "a") {
+        activeButton = document.querySelector("#sound2");
+    }
+    else if (currentKey == "sound3" || currentKey == "s") {
+        activeButton = document.querySelector("#sound3");
+    }
+    else if (currentKey == "sound4" || currentKey == "d") {
+        activeButton = document.querySelector("#sound4");
+    }
+
+    if (activeButton) {
+        activeButton.classList.add("pressed");
+
+        setTimeout(function () {
+            activeButton.classList.remove("pressed");
+        }, 100);
+    }
+}
+
+</script>
+
+</body>
+</html>

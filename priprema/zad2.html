@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test na promjenu boje</title>
+
+    <style>
+        .naslov {
+            text-align: center;
+        }
+
+        .boja{
+            width: 500px;
+            height: 200px;
+            background-color: red;
+            margin: 0 auto;
+        }
+
+        .start{
+            display: flex;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            width: 80px;
+            height: 40px;
+            text-align: center;
+            background-color: gray;
+        }
+
+    </style>
+</head>
+<body>
+
+<h1 class = "naslov">Test na vrijeme reakcije</h1>
+
+    <div class = "boja"></div>
+    <button class = "start" id = "start">Kreni</button>
+    
+
+
+<script>    
+    let start = document.querySelector("#start");
+    let boja = document.querySelector(".boja");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pogađanje broja</title>
+</head>
+<body>
+
+    <h1>Pogodi broj!</h1>
+
+    <p id="poruka">Pogodi broj između 1 i 100.</p>
+
+    <input type="number" id="unos" placeholder="Unesi broj">
+
+    <button id="provjeri">Provjeri</button>
+    <button id="reset">Nova igra</button>
+
+    <p id="pokusaji">Broj pokušaja: 0</p>
+
+    <script>
+
+        // OBJEKT IGRA
+        let Igra = {
+            broj: 0,
+            pokusaji: 0,
+            zavrsena: false,
+
+            // Pokretanje nove igre
+            novaIgra: function() {
+                this.broj = Math.floor(Math.random() * 100) + 1;
+                this.pokusaji = 0;
+                this.zavrsena = false;
+
+                document.getElementById("poruka").textContent =
+                    "Pogodi broj između 1 i 100.";
+
+                document.getElementById("pokusaji").textContent =
+                    "Broj pokušaja: 0";
+
+                document.getElementById("unos").value = "";
+            },
+
+            // Provjera unesenog broja
+            provjeri: function() {
+
+                if (this.zavrsena) {
+                    return;
+                }
+
+                let unos = Number(document.getElementById("unos").value);
+
+                if (unos < 1 || unos > 100 || document.getElementById("unos").value === "") {
+                    document.getElementById("poruka").textContent =
+                        "Unesi broj između 1 i 100!";
+                    return;
+                }
+
+                this.pokusaji++;
+
+                if (unos < this.broj) {
+                    document.getElementById("poruka").textContent =
+                        "Zamišljeni broj je VEĆI!";
+                }
+                else if (unos > this.broj) {
+                    document.getElementById("poruka").textContent =
+                        "Zamišljeni broj je MANJI!";
+                }
+                else {
+                    this.zavrsena = true;
+
+                    document.getElementById("poruka").textContent =
+                        "Bravo! Pogodio si broj " + this.broj + "!";
+
+                    setTimeout(function() {
+                        Igra.novaIgra();
+                    }, 2000);
+                }
+
+                document.getElementById("pokusaji").textContent =
+                    "Broj pokušaja: " + this.pokusaji;
+            }
+        };
+
+        // EVENT LISTENERI
+
+        document.getElementById("provjeri").addEventListener("click", function() {
+            Igra.provjeri();
+        });
+
+        document.getElementById("reset").addEventListener("click", function() {
+            Igra.novaIgra();
+        });
+
+        // Početak igre
+        Igra.novaIgra();
+
+    </script>
+
+</body>
+</html>

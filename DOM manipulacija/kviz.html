@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Kviz</h1>
+
+<h2 id="pitanje"></h2>
+
+<div id="odgovori"></div>
+
+<p id="rezultat"></p>
+
+<p id="bodovi"></p>
+
+<button id="novaIgra" style="display:none">
+    Nova igra
+</button>
+    
+<script>// Polje objekata s pitanjima
+let pitanja = [
+    {
+        pitanje: "Koji je glavni grad Hrvatske?",
+        odgovori: ["Zagreb", "Split", "Rijeka"],
+        tocno: "Zagreb"
+    },
+    {
+        pitanje: "Koliko je 2 + 2?",
+        odgovori: ["3", "4", "5"],
+        tocno: "4"
+    },
+    {
+        pitanje: "Koji je najveći planet?",
+        odgovori: ["Mars", "Zemlja", "Jupiter"],
+        tocno: "Jupiter"
+    },
+    {
+        pitanje: "Koji je programski jezik?",
+        odgovori: ["HTML", "JavaScript", "CSS"],
+        tocno: "JavaScript"
+    },
+    {
+        pitanje: "Koliko dana ima tjedan?",
+        odgovori: ["5", "6", "7"],
+        tocno: "7"
+    }
+];
+
+let trenutno = 0;
+let bodovi = 0;
+let odgovoreno = false;
+
+// Funkcija za prikaz pitanja
+function prikaziPitanje() {
+
+    odgovoreno = false;
+
+    if (trenutno >= pitanja.length) {
+        zavrsiKviz();
+        return;
+    }
+
+    let p = pitanja[trenutno];
+
+    document.getElementById("pitanje").textContent =
+        p.pitanje;
+
+    document.getElementById("rezultat").textContent = "";
+
+    let div = document.getElementById("odgovori");
+    div.innerHTML = "";
+
+    // Prolazak kroz odgovore
+    p.odgovori.forEach(function(odgovor) {
+
+        let gumb = document.createElement("button");
+
+        gumb.textContent = odgovor;
+
+        gumb.addEventListener("click", function() {
+            provjeriOdgovor(odgovor);
+        });
+
+        div.appendChild(gumb);
+
+    });
+
+    document.getElementById("bodovi").textContent =
+        "Bodovi: " + bodovi;
+}
+
+// Provjera odgovora
+function provjeriOdgovor(odgovor) {
+
+    if (odgovoreno) {
+        return;
+    }
+
+    odgovoreno = true;
+
+    let tocno = pitanja[trenutno].tocno;
+
+    if (odgovor === tocno) {
+        bodovi++;
+
+        document.getElementById("rezultat").textContent =
+            "Točno!";
+    } else {
+        document.getElementById("rezultat").textContent =
+            "Netočno! Točan odgovor je: " + tocno;
+    }
+
+    // Sljedeće pitanje nakon 2 sekunde
+    setTimeout(function() {
+        trenutno++;
+        prikaziPitanje();
+    }, 2000);
+}
+
+// Kraj kviza
+function zavrsiKviz() {
+
+    document.getElementById("pitanje").textContent =
+        "Kviz je završen!";
+
+    document.getElementById("odgovori").innerHTML = "";
+
+    document.getElementById("rezultat").textContent =
+        "Točnih odgovora: " + bodovi + " / " + pitanja.length;
+
+    document.getElementById("bodovi").textContent = "";
+
+    document.getElementById("novaIgra").style.display = "block";
+}
+
+// Nova igra
+document.getElementById("novaIgra").addEventListener("click", function() {
+
+    trenutno = 0;
+    bodovi = 0;
+
+    document.getElementById("novaIgra").style.display = "none";
+
+    prikaziPitanje();
+});
+
+// Pokretanje kviza
+prikaziPitanje();
+</script>
+</body>
+</html>

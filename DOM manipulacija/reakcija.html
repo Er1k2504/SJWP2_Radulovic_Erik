@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Igra reakcije</h1>
+
+<button id="pokreni">Pokreni</button>
+
+<div id="pravokutnik" 
+     style="width:300px; height:150px; background-color:red;">
+</div>
+
+<p id="rezultat">Klikni Pokreni!</p>
+<p id="najbolje">Najbolje vrijeme: -</p>
+    
+
+<script>let timer;
+let pocetak;
+let cekanje = false;
+let aktivno = false;
+let najbolje = Infinity;
+
+// Pokretanje igre
+document.getElementById("pokreni").addEventListener("click", function() {
+
+    // Sprječava pokretanje više igara
+    if (cekanje || aktivno) {
+        return;
+    }
+
+    cekanje = true;
+
+    let pravokutnik = document.getElementById("pravokutnik");
+
+    pravokutnik.style.backgroundColor = "red";
+
+    document.getElementById("rezultat").textContent =
+        "Čekaj da se boja promijeni...";
+
+    // Nasumično vrijeme između 2 i 5 sekundi
+    let vrijeme = Math.random() * 3000 + 2000;
+
+    timer = setTimeout(function() {
+
+        pravokutnik.style.backgroundColor = "green";
+
+        pocetak = Date.now();
+
+        cekanje = false;
+        aktivno = true;
+
+        document.getElementById("rezultat").textContent =
+            "KLIKNI!";
+
+    }, vrijeme);
+});
+
+// Klik na pravokutnik
+document.getElementById("pravokutnik").addEventListener("click", function() {
+
+    if (cekanje) {
+        clearTimeout(timer);
+        cekanje = false;
+
+        document.getElementById("rezultat").textContent = "Prerano!";
+
+        return;
+    }
+
+    if (aktivno) {
+
+        let kraj = Date.now();
+        let reakcija = kraj - pocetak;
+
+        aktivno = false;
+
+        document.getElementById("rezultat").textContent =
+            "Vrijeme reakcije: " + reakcija + " ms";
+
+        // Najbolje vrijeme
+        if (reakcija < najbolje) {
+            najbolje = reakcija;
+
+            document.getElementById("najbolje").textContent =
+                "Najbolje vrijeme: " + najbolje + " ms";
+        }
+    }
+});
+</script>
+</body>
+</html>

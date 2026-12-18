@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evidencija uređaja</title>
+</head>
+<body>
+
+    <h1>Evidencija uređaja</h1>
+    <div id="uredaji"></div>
+
+    <script>
+        // Konstruktor
+        function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+            this.naziv = naziv;
+            this.proizvodac = proizvodac;
+            this.godinaProizvodnje = godinaProizvodnje;
+            this.ispravan = ispravan;
+
+            // Metoda za prikaz podataka
+            this.prikaziPodatke = function() {
+                return "Naziv: " + this.naziv +
+                    "<br>Proizvođač: " + this.proizvodac +
+                    "<br>Godina proizvodnje: " + this.godinaProizvodnje +
+                    "<br>Stanje: " + (this.ispravan ? "Ispravan" : "Neispravan");
+            };
+
+            // Metoda za promjenu stanja
+            this.promijeniStanje = function() {
+                this.ispravan = !this.ispravan;
+            };
+        }
+
+        // Stvaranje četiri uređaja
+        let uredaji = [
+            new Uredaj("Laptop", "Lenovo", 2022, true),
+            new Uredaj("Mobitel", "Samsung", 2023, true),
+            new Uredaj("Monitor", "LG", 2021, false),
+            new Uredaj("Tipkovnica", "Logitech", 2020, true)
+        ];
+
+        // Funkcija za prikaz uređaja
+        function prikaziUredaje() {
+            let div = document.getElementById("uredaji");
+            div.innerHTML = "";
+
+            uredaji.forEach(function(uredaj, index) {
+                let kartica = document.createElement("div");
+
+                kartica.innerHTML =
+                    uredaj.prikaziPodatke() +
+                    '<br><button id="gumb' + index + '">Promijeni stanje</button>' +
+                    "<hr>";
+
+                div.appendChild(kartica);
+
+                // Povezivanje gumba s metodom objekta
+                document.getElementById("gumb" + index)
+                    .addEventListener("click", function() {
+                        uredaj.promijeniStanje();
+                        prikaziUredaje();
+                    });
+            });
+        }
+
+        // Početni prikaz
+        prikaziUredaje();
+
+    </script>
+
+</body>
+</html>

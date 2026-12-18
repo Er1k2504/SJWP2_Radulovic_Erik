@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digitalni termostat</title>
+</head>
+<body>
+
+    <h1>Digitalni termostat</h1>
+
+    <p id="stanje"></p>
+
+    <button id="ukljuci">Uključi</button>
+    <button id="iskljuci">Isključi</button>
+    <button id="povecaj">+ Temperatura</button>
+    <button id="smanji">- Temperatura</button>
+
+    <script>
+
+        // Objekt termostat
+        let Termostat = {
+            temperatura: 20,
+            zadanaTemperatura: 22,
+            ukljucen: false,
+
+            // Metoda za uključivanje
+            ukljuci: function() {
+                this.ukljucen = true;
+            },
+
+            // Metoda za isključivanje
+            iskljuci: function() {
+                this.ukljucen = false;
+            },
+
+            // Povećavanje zadane temperature
+            povecaj: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura++;
+                }
+            },
+
+            // Smanjivanje zadane temperature
+            smanji: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura--;
+                }
+            },
+
+            // Prikaz stanja termostata
+            prikaziStanje: function() {
+                return "Termostat je " +
+                    (this.ukljucen ? "uključen" : "isključen") +
+                    "<br>Trenutna temperatura: " + this.temperatura + " °C" +
+                    "<br>Zadana temperatura: " + this.zadanaTemperatura + " °C";
+            }
+        };
+
+        // Ažuriranje prikaza na stranici
+        function azuriraj() {
+            document.getElementById("stanje").innerHTML =
+                Termostat.prikaziStanje();
+        }
+
+        // Povezivanje gumba
+        document.getElementById("ukljuci").addEventListener("click", function() {
+            Termostat.ukljuci();
+            azuriraj();
+        });
+
+        document.getElementById("iskljuci").addEventListener("click", function() {
+            Termostat.iskljuci();
+            azuriraj();
+        });
+
+        document.getElementById("povecaj").addEventListener("click", function() {
+            Termostat.povecaj();
+            azuriraj();
+        });
+
+        document.getElementById("smanji").addEventListener("click", function() {
+            Termostat.smanji();
+            azuriraj();
+        });
+
+        // Početni prikaz
+        azuriraj();
+
+    </script>
+
+</body>
+</html>

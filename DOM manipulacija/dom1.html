@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+<script>
+// Po ID-u
+let element = document.getElementById("naslov");
+
+// Po klasi
+let elementi = document.getElementsByClassName("tekst");
+
+// Po HTML oznaci
+let paragrafi = document.getElementsByTagName("p");
+
+// CSS selektori
+let element2 = document.querySelector("#naslov");
+let svi = document.querySelectorAll(".tekst");
+
+// Promjena teksta
+document.getElementById("naslov").textContent = "Novi tekst";
+
+// Promjena HTML sadržaja
+document.getElementById("naslov").innerHTML = "<b>Podebljani tekst</b>";
+
+// Dohvaćanje teksta
+let tekst = document.getElementById("naslov").textContent;
+
+let el = document.getElementById("naslov");
+
+el.style.color = "red";
+el.style.backgroundColor = "yellow";
+el.style.fontSize = "30px";
+el.style.width = "200px";
+el.style.display = "none";  // sakrij
+el.style.display = "block"; // prikaži
+
+// Slika
+document.getElementById("slika").src = "slika.jpg";
+
+// Link
+document.getElementById("link").href = "https://google.com";
+
+// Širina slike
+document.getElementById("slika").width = "300";
+
+// Klasa
+document.getElementById("naslov").className = "novaKlasa";
+
+// Kreiranje elementa
+let novi = document.createElement("p");
+
+// Postavljanje teksta
+novi.textContent = "Novi paragraf";
+
+// Dodavanje na stranicu
+document.body.appendChild(novi);
+
+// Brisanje elementa
+document.getElementById("naslov").remove();
+
+// Klik na gumb
+document.getElementById("gumb").onclick = function() {
+    alert("Kliknuo si!");
+};
+
+// AddEventListener
+document.getElementById("gumb").addEventListener("click", function() {
+    document.getElementById("tekst").textContent = "Promijenjeno!";
+});
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini igra</title>
+
+    <style>
+        #prostor {
+            width: 500px;
+            height: 300px;
+            border: 2px solid black;
+            position: relative;
+            background-color: lightgray;
+        }
+
+        #igrac {
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mini igra</h1>
+
+    <p>Koristi strelice ili W, A, S, D za kretanje.</p>
+
+    <div id="prostor">
+        <div id="igrac"></div>
+    </div>
+
+    <br>
+    <button id="reset">Reset</button>
+
+    <script>
+
+        // Objekt igrača
+        let Igrac = {
+            x: 0,
+            y: 0,
+            brzina: 10,
+            boja: "red",
+
+            // Pomicanje lijevo
+            pomakniLijevo: function() {
+                this.x -= this.brzina;
+            },
+
+            // Pomicanje desno
+            pomakniDesno: function() {
+                this.x += this.brzina;
+            },
+
+            // Pomicanje gore
+            pomakniGore: function() {
+                this.y -= this.brzina;
+            },
+
+            // Pomicanje dolje
+            pomakniDolje: function() {
+                this.y += this.brzina;
+            }
+        };
+
+        // Prikaz igrača
+        function prikaziIgraca() {
+            let igrac = document.getElementById("igrac");
+
+            // Ograničavanje kretanja unutar prostora
+            if (Igrac.x < 0) {
+                Igrac.x = 0;
+            }
+
+            if (Igrac.y < 0) {
+                Igrac.y = 0;
+            }
+
+            if (Igrac.x > 470) {
+                Igrac.x = 470;
+            }
+
+            if (Igrac.y > 270) {
+                Igrac.y = 270;
+            }
+
+            igrac.style.left = Igrac.x + "px";
+            igrac.style.top = Igrac.y + "px";
+            igrac.style.backgroundColor = Igrac.boja;
+        }
+
+        // Prepoznavanje pritisnute tipke
+        document.addEventListener("keydown", function(event) {
+
+            let tipka = event.key.toLowerCase();
+
+            if (tipka === "arrowleft" || tipka === "a") {
+                Igrac.pomakniLijevo();
+            }
+
+            else if (tipka === "arrowright" || tipka === "d") {
+                Igrac.pomakniDesno();
+            }
+
+            else if (tipka === "arrowup" || tipka === "w") {
+                Igrac.pomakniGore();
+            }
+
+            else if (tipka === "arrowdown" || tipka === "s") {
+                Igrac.pomakniDolje();
+            }
+
+            prikaziIgraca();
+        });
+
+        // Resetiranje igrača
+        document.getElementById("reset").addEventListener("click", function() {
+            Igrac.x = 0;
+            Igrac.y = 0;
+            prikaziIgraca();
+        });
+
+        // Početni prikaz
+        prikaziIgraca();
+
+    </script>
+
+</body>
+</html>

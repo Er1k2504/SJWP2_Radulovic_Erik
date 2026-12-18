@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="drum">Bubanj (A)</button>
+<button id="bell">Zvono (S)</button>
+<button id="clap">Pljesak (D)</button>
+<button id="effect">Efekt (F)</button>
+
+<p id="tipka">Pritisnuta tipka: </p>
+    
+
+<script>
+
+let zvukovi = {
+    "a": new Audio("bubanj.mp3"),
+    "s": new Audio("zvono.mp3"),
+    "d": new Audio("pljesak.mp3"),
+    "f": new Audio("efekt.mp3")
+};
+
+// Funkcija za reprodukciju
+function pustiZvuk(tipka) {
+    if (zvukovi[tipka]) {
+        zvukovi[tipka].currentTime = 0;
+        zvukovi[tipka].play();
+    }
+}
+
+// Klik na gumbe
+document.getElementById("drum").addEventListener("click", function() {
+    pustiZvuk("a");
+});
+
+document.getElementById("bell").addEventListener("click", function() {
+    pustiZvuk("s");
+});
+
+document.getElementById("clap").addEventListener("click", function() {
+    pustiZvuk("d");
+});
+
+document.getElementById("effect").addEventListener("click", function() {
+    pustiZvuk("f");
+});
+
+// Pritisak tipke na tipkovnici
+document.addEventListener("keydown", function(event) {
+    let tipka = event.key.toLowerCase();
+
+    document.getElementById("tipka").textContent =
+        "Pritisnuta tipka: " + tipka;
+
+    pustiZvuk(tipka);
+});</script>
+</body>
+</html>

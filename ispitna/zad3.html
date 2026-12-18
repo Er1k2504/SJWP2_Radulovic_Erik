@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informacije o mobitelu</title>
+</head>
+<body>
+    <h1>Informacije o mobitelu</h1>
+
+    <div id="podaci"></div>
+
+    <button type="button" id="napuni">Napuni bateriju</button>
+    
+    <button type="button" id="koristi">Koristi mobitel</button>
+
+
+    <script>
+        const mobitel = {
+            marka: "iPhone",
+            model: "15 Pro",
+            kapacitetBaterije: "4800 mAh",
+            razinaBaterije: 69,
+
+            prikaziPodatke() {
+                return `<p>Marka: ${this.marka}</p>
+                <p>Model: ${this.model}</p>
+                <p>Kapacitet baterije: ${this.kapacitetBaterije}</p>
+                <p>Trenutačna razina baterije:${this.razinaBaterije}%</p>`;
+            },
+
+            napuni() {
+                this.razinaBaterije = Math.min(100, this.razinaBaterije + 10);
+            },
+
+
+            koristi() {
+                this.razinaBaterije = Math.max(0, this.razinaBaterije - 10); 
+            }
+        };
+
+        const prikaz = document.getElementById("podaci");
+
+        function azuriraj() {
+            prikaz.innerHTML = mobitel.prikaziPodatke();
+        }
+
+
+        document.getElementById("napuni").addEventListener("click",function(){
+            mobitel.napuni();
+
+            azuriraj();
+        });
+        document.getElementById("koristi").addEventListener("click",function(){
+            mobitel.koristi();
+
+            azuriraj();
+        });
+
+
+
+
+        azuriraj();
+    </script>
+
+</body>
+</html>
